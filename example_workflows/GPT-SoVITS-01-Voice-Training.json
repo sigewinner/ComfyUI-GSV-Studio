@@ -1,8 +1,8 @@
 {
   "id": "0aa26b95-3e0b-479f-b370-2398e14c9ddb",
-  "revision": 3,
-  "last_node_id": 16,
-  "last_link_id": 41,
+  "revision": 4,
+  "last_node_id": 25,
+  "last_link_id": 55,
   "nodes": [
     {
       "id": 1,
@@ -48,7 +48,7 @@
           "type": "AUDIO",
           "slot_index": 0,
           "links": [
-            15
+            46
           ]
         }
       ],
@@ -65,35 +65,112 @@
       "bgcolor": "#182b38"
     },
     {
-      "id": 12,
-      "type": "GSVPathSaveVoice",
+      "id": 20,
+      "type": "12d6b875-9874-477e-9032-51424096a7ed",
       "pos": [
-        733.4498034701846,
+        360,
         0
       ],
       "size": [
-        310,
-        110
+        305,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "previewExposures": []
+      },
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "clips",
+          "name": "clips",
+          "type": "GSV_CLIPS",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "title": "Preprocess  |  New audio only",
+      "color": "#25463d",
+      "bgcolor": "#16352d"
+    },
+    {
+      "id": 21,
+      "type": "5a827ac2-ad39-44bb-89ad-37014007fe98",
+      "pos": [
+        725,
+        0
+      ],
+      "size": [
+        385,
+        235
       ],
       "flags": {},
       "order": 2,
       "mode": 0,
       "properties": {
-        "Node name for S&R": "GSVPathSaveVoice"
+        "previewExposures": []
       },
       "inputs": [
         {
-          "label": "weights",
-          "localized_name": "weights",
-          "name": "weights",
-          "type": "GSV_PAIR",
-          "link": 16
+          "label": "clips",
+          "localized_name": "clips",
+          "name": "clips",
+          "type": "GSV_CLIPS",
+          "link": 47
+        },
+        {
+          "name": "start_from",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "start_from"
+          }
+        },
+        {
+          "name": "character_name",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "character_name"
+          }
+        },
+        {
+          "name": "additional_epochs",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "additional_epochs"
+          }
+        },
+        {
+          "name": "save_every",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "save_every"
+          }
+        },
+        {
+          "name": "save_training_state",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "save_training_state"
+          }
         }
       ],
       "outputs": [
         {
-          "label": "status",
-          "localized_name": "status",
           "name": "status",
           "type": "STRING",
           "slot_index": 0,
@@ -102,26 +179,34 @@
           ]
         }
       ],
-      "title": "12  Save Voice",
+      "title": "Training  |  Epochs & Auto Save",
+      "color": "#45375b",
+      "bgcolor": "#2c253d",
       "widgets_values": [
-        "MyVoice"
+        "New audio",
+        "MyVoice",
+        3,
+        1,
+        true
       ],
       "widgets_values_named": {
-        "character_name": "MyVoice"
-      },
-      "color": "#463b5b",
-      "bgcolor": "#30273d"
+        "start_from": "New audio",
+        "character_name": "MyVoice",
+        "additional_epochs": 3,
+        "save_every": 1,
+        "save_training_state": true
+      }
     },
     {
       "id": 13,
       "type": "PreviewAny",
       "pos": [
-        733.4498034701846,
-        162.47706685280335
+        1170,
+        0
       ],
       "size": [
-        310,
-        350
+        370,
+        440
       ],
       "flags": {},
       "order": 3,
@@ -146,136 +231,123 @@
           "links": []
         }
       ],
-      "title": "13  Training Report",
+      "title": "Training Report",
       "widgets_values": [],
       "widgets_values_named": {},
       "color": "#463b5b",
       "bgcolor": "#30273d"
     },
     {
-      "id": 15,
-      "type": "8af80550-8fff-4cc7-88b6-955b30aea013",
-      "pos": [
-        374.0457669320625,
-        0
-      ],
-      "size": [
-        310,
-        230.30145396510466
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "properties": {
-        "previewExposures": []
-      },
-      "inputs": [
-        {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "link": 15
-        }
-      ],
-      "outputs": [
-        {
-          "label": "weights",
-          "localized_name": "weights",
-          "name": "weights",
-          "type": "GSV_PAIR",
-          "links": [
-            16
-          ]
-        }
-      ]
-    },
-    {
       "id": 16,
       "type": "Note",
-      "title": "01  Voice Training  |  Quick Start",
+      "title": "Voice Training  |  Quick Start",
       "pos": [
-        -457,
-        0
+        0,
+        325
       ],
       "size": [
-        414,
-        480
+        665,
+        258
       ],
       "flags": {},
       "order": 4,
       "mode": 0,
+      "properties": {},
       "inputs": [],
       "outputs": [],
-      "properties": {},
       "widgets_values": [
-        "1  INPUT\nChoose a clean recording of one speaker.\nUse audio you have permission to train on.\n\n2  TRAIN\nOpen train to edit the stages. Skip separation\nfor clean speech. Set a positive trim duration.\nReview Dataset defaults to Full training.\nReview only checks transcripts without export.\nUse 2=text to correct or 4=- to omit a line.\nIf GPU memory runs out, try batch size 1.\n\n3  SAVE\nEnter a unique name in Save Voice and run.\nCheck the report, then refresh the voice list.\nOutput: models/gpt_sovits/<name>/\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
+        "NEW AUDIO     Load a recording. Choose New audio and set character_name.\nOpen Preprocess to adjust separation, denoising and slicing.\n\nSAVED CLIPS     Select <folder> / Slice only to start from the base model.\nSelect <folder> / Epoch N to continue both models from a saved pair.\nBoth options skip Preprocess. If the old input file is missing, disconnect clips.\nA choice ending in + New audio needs a new recording.\n\nOutput: models/gpt_sovits/<folder>/slice, GPT and sovits\nGPT-SoVITS by RVC-Boss and contributors"
       ],
-      "color": "#243849",
-      "bgcolor": "#172633"
+      "color": "#283f4c",
+      "bgcolor": "#182936"
+    },
+    {
+      "id": 25,
+      "type": "Note",
+      "title": "Checkpoint Settings",
+      "pos": [
+        725,
+        325
+      ],
+      "size": [
+        385,
+        258
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "additional_epochs adds to the selected epoch.\nsave_every counts epochs, not audio batches.\nKeep Full training for a paired checkpoint.\nOlder epochs create a numbered branch.\n\nPer saved pair (v2Pro, approximate)\nWeights only                         290 MB\nWith training state                   3.2 GB\n\nRefresh after training to see new epochs."
+      ],
+      "color": "#283f4c",
+      "bgcolor": "#182936"
     }
   ],
   "links": [
     [
-      12,
-      12,
-      0,
-      13,
-      0,
-      "STRING"
-    ],
-    [
-      15,
+      46,
       1,
       0,
-      15,
+      20,
       0,
       "AUDIO"
     ],
     [
-      16,
-      15,
+      47,
+      20,
       0,
+      21,
+      0,
+      "GSV_CLIPS"
+    ],
+    [
       12,
+      21,
       0,
-      "GSV_PAIR"
+      13,
+      0,
+      "STRING"
     ]
   ],
   "groups": [],
   "definitions": {
     "subgraphs": [
       {
-        "id": "8af80550-8fff-4cc7-88b6-955b30aea013",
+        "id": "12d6b875-9874-477e-9032-51424096a7ed",
         "version": 1,
         "state": {
           "lastGroupId": 0,
-          "lastNodeId": 15,
-          "lastLinkId": 41,
+          "lastNodeId": 24,
+          "lastLinkId": 55,
           "lastRerouteId": 0
         },
-        "revision": 2,
+        "revision": 3,
         "config": {},
-        "name": "train",
+        "name": "Preprocess",
         "inputNode": {
           "id": -10,
           "bounding": [
-            -188,
-            532.5,
+            -190,
+            0,
             128,
-            100
+            80
           ]
         },
         "outputNode": {
           "id": -20,
           "bounding": [
-            1220,
-            548.5,
+            1180,
+            0,
             128,
-            68
+            80
           ]
         },
         "inputs": [
           {
-            "id": "2131627d-41f2-492a-b527-b6df6329e8fc",
+            "id": "29899078-6da4-4b99-84e8-4542595d626b",
             "name": "audio",
             "type": "AUDIO",
             "linkIds": [
@@ -283,233 +355,100 @@
             ],
             "localized_name": "audio",
             "pos": [
-              -60.00005332620279,
-              562.4999613636569
+              51,
+              24
             ]
           }
         ],
         "outputs": [
           {
-            "id": "b11fd6ff-eddd-4a01-a506-d25775bde23c",
-            "name": "weights",
-            "type": "GSV_PAIR",
+            "id": "def84686-0de3-4a29-bb4d-a1040a5a5a9a",
+            "name": "clips",
+            "type": "GSV_CLIPS",
             "linkIds": [
-              11
+              6
             ],
-            "localized_name": "weights",
-            "label": "weights",
+            "localized_name": "clips",
             "pos": [
-              1220,
-              578.499998993845
+              24,
+              24
             ]
           }
         ],
         "widgets": [],
         "nodes": [
           {
-            "id": 4,
-            "type": "GSVAudioRemoveReverb",
+            "id": 2,
+            "type": "TrimAudioDuration",
             "pos": [
               0,
-              750
+              0
             ],
             "size": [
               310,
-              185
+              110
             ],
             "flags": {},
-            "order": 2,
+            "order": 0,
             "mode": 0,
             "properties": {
-              "Node name for S&R": "GSVAudioRemoveReverb"
+              "Node name for S&R": "TrimAudioDuration"
             },
             "inputs": [
               {
                 "localized_name": "audio",
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 3
+                "link": 1
               },
               {
-                "localized_name": "enabled",
-                "name": "enabled",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "enabled"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "echo_model",
-                "name": "echo_model",
-                "type": "COMBO",
-                "widget": {
-                  "name": "echo_model"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "strength",
-                "name": "strength",
-                "type": "INT",
-                "widget": {
-                  "name": "strength"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "tta",
-                "name": "tta",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "tta"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "wet_mix",
-                "name": "wet_mix",
+                "localized_name": "start_index",
+                "name": "start_index",
                 "type": "FLOAT",
                 "widget": {
-                  "name": "wet_mix"
+                  "name": "start_index"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "duration",
+                "name": "duration",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "duration"
                 },
                 "link": null
               }
             ],
             "outputs": [
               {
-                "localized_name": "audio",
-                "name": "audio",
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
                 "type": "AUDIO",
                 "slot_index": 0,
                 "links": [
-                  4
+                  2
                 ]
               }
             ],
-            "title": "04  Remove Reverb",
+            "title": "02  Trim Audio Duration",
             "widgets_values": [
-              false,
-              "VR-DeEchoNormal",
-              10,
-              false,
-              0.85
-            ],
-            "widgets_values_named": {
-              "enabled": false,
-              "echo_model": "VR-DeEchoNormal",
-              "strength": 10,
-              "tta": false,
-              "wet_mix": 0.85
-            },
-            "color": "#24473e",
-            "bgcolor": "#17332c"
-          },
-          {
-            "id": 5,
-            "type": "GSVAudioNoiseReduction",
-            "pos": [
               0,
-              1010
-            ],
-            "size": [
-              310,
-              185
-            ],
-            "flags": {},
-            "order": 3,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "GSVAudioNoiseReduction"
-            },
-            "inputs": [
-              {
-                "localized_name": "audio",
-                "name": "audio",
-                "type": "AUDIO",
-                "link": 4
-              },
-              {
-                "localized_name": "enabled",
-                "name": "enabled",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "enabled"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "reduction_db",
-                "name": "reduction_db",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "reduction_db"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "floor_db",
-                "name": "floor_db",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "floor_db"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "track_noise",
-                "name": "track_noise",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "track_noise"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "highpass_hz",
-                "name": "highpass_hz",
-                "type": "INT",
-                "widget": {
-                  "name": "highpass_hz"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "audio",
-                "name": "audio",
-                "type": "AUDIO",
-                "slot_index": 0,
-                "links": [
-                  5
-                ]
-              }
-            ],
-            "title": "05  Noise Reduction",
-            "widgets_values": [
-              true,
-              8,
-              -50,
-              false,
-              55
+              86400
             ],
             "widgets_values_named": {
-              "enabled": true,
-              "reduction_db": 8,
-              "floor_db": -50,
-              "track_noise": false,
-              "highpass_hz": 55
+              "start_index": 0,
+              "duration": 86400
             },
-            "color": "#24473e",
-            "bgcolor": "#17332c"
+            "color": "#264356",
+            "bgcolor": "#182b38"
           },
           {
             "id": 3,
             "type": "GSVAudioVocalSeparation",
             "pos": [
               0,
-              470
+              200
             ],
             "size": [
               310,
@@ -611,206 +550,200 @@
             "bgcolor": "#17332c"
           },
           {
-            "id": 8,
-            "type": "GSVPathReview",
+            "id": 4,
+            "type": "GSVAudioRemoveReverb",
             "pos": [
-              425,
-              467
+              390,
+              0
             ],
             "size": [
               310,
-              340
+              185
             ],
             "flags": {},
-            "order": 6,
+            "order": 2,
             "mode": 0,
             "properties": {
-              "Node name for S&R": "GSVPathReview"
-            },
-            "inputs": [
-              {
-                "label": "annotations",
-                "localized_name": "annotations",
-                "name": "annotations",
-                "type": "GSV_LABELS",
-                "link": 7
-              }
-            ],
-            "outputs": [
-              {
-                "label": "dataset",
-                "localized_name": "dataset",
-                "name": "dataset",
-                "type": "GSV_TRAIN",
-                "slot_index": 0,
-                "links": [
-                  8
-                ]
-              }
-            ],
-            "title": "08  Review Dataset",
-            "widgets_values": [
-              "Full training",
-              "v2Pro",
-              0,
-              ""
-            ],
-            "widgets_values_named": {
-              "mode": "Full training",
-              "version": "v2Pro",
-              "reference_0_auto": 0,
-              "corrections": ""
-            },
-            "color": "#463b5b",
-            "bgcolor": "#30273d"
-          },
-          {
-            "id": 9,
-            "type": "GSVPathExtract",
-            "pos": [
-              425,
-              925
-            ],
-            "size": [
-              310,
-              86
-            ],
-            "flags": {},
-            "order": 7,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "GSVPathExtract"
-            },
-            "inputs": [
-              {
-                "label": "dataset",
-                "localized_name": "dataset",
-                "name": "dataset",
-                "type": "GSV_TRAIN",
-                "link": 8
-              }
-            ],
-            "outputs": [
-              {
-                "label": "features",
-                "localized_name": "features",
-                "name": "features",
-                "type": "GSV_FEATURES",
-                "slot_index": 0,
-                "links": [
-                  9
-                ]
-              }
-            ],
-            "title": "09  Extract Features",
-            "color": "#24473e",
-            "bgcolor": "#17332c"
-          },
-          {
-            "id": 2,
-            "type": "TrimAudioDuration",
-            "pos": [
-              0,
-              280
-            ],
-            "size": [
-              310,
-              110
-            ],
-            "flags": {},
-            "order": 0,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "TrimAudioDuration"
+              "Node name for S&R": "GSVAudioRemoveReverb"
             },
             "inputs": [
               {
                 "localized_name": "audio",
                 "name": "audio",
                 "type": "AUDIO",
-                "link": 1
+                "link": 3
               },
               {
-                "localized_name": "start_index",
-                "name": "start_index",
-                "type": "FLOAT",
+                "localized_name": "enabled",
+                "name": "enabled",
+                "type": "BOOLEAN",
                 "widget": {
-                  "name": "start_index"
+                  "name": "enabled"
                 },
                 "link": null
               },
               {
-                "localized_name": "duration",
-                "name": "duration",
+                "localized_name": "echo_model",
+                "name": "echo_model",
+                "type": "COMBO",
+                "widget": {
+                  "name": "echo_model"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "strength",
+                "name": "strength",
+                "type": "INT",
+                "widget": {
+                  "name": "strength"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "tta",
+                "name": "tta",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tta"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "wet_mix",
+                "name": "wet_mix",
                 "type": "FLOAT",
                 "widget": {
-                  "name": "duration"
+                  "name": "wet_mix"
                 },
                 "link": null
               }
             ],
             "outputs": [
               {
-                "localized_name": "AUDIO",
-                "name": "AUDIO",
+                "localized_name": "audio",
+                "name": "audio",
                 "type": "AUDIO",
                 "slot_index": 0,
                 "links": [
-                  2
+                  4
                 ]
               }
             ],
-            "title": "02  Trim Audio Duration",
+            "title": "04  Remove Reverb",
             "widgets_values": [
-              0,
-              86400
+              true,
+              "VR-DeEchoNormal",
+              10,
+              false,
+              0.85
             ],
             "widgets_values_named": {
-              "start_index": 0,
-              "duration": 86400
+              "enabled": true,
+              "echo_model": "VR-DeEchoNormal",
+              "strength": 10,
+              "tta": false,
+              "wet_mix": 0.85
             },
-            "color": "#264356",
-            "bgcolor": "#182b38"
+            "color": "#24473e",
+            "bgcolor": "#17332c"
           },
           {
-            "id": 7,
-            "type": "GSVPathTranscribe",
+            "id": 5,
+            "type": "GSVAudioNoiseReduction",
             "pos": [
-              425,
-              302
+              390,
+              280
             ],
             "size": [
               310,
-              80
+              185
             ],
             "flags": {},
-            "order": 5,
+            "order": 3,
             "mode": 0,
             "properties": {
-              "Node name for S&R": "GSVPathTranscribe"
+              "Node name for S&R": "GSVAudioNoiseReduction"
             },
             "inputs": [
               {
-                "label": "clips",
-                "localized_name": "clips",
-                "name": "clips",
-                "type": "GSV_CLIPS",
-                "link": 6
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 4
+              },
+              {
+                "localized_name": "enabled",
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "enabled"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "reduction_db",
+                "name": "reduction_db",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "reduction_db"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "floor_db",
+                "name": "floor_db",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "floor_db"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "track_noise",
+                "name": "track_noise",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "track_noise"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "highpass_hz",
+                "name": "highpass_hz",
+                "type": "INT",
+                "widget": {
+                  "name": "highpass_hz"
+                },
+                "link": null
               }
             ],
             "outputs": [
               {
-                "label": "annotations",
-                "localized_name": "annotations",
-                "name": "annotations",
-                "type": "GSV_LABELS",
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
                 "slot_index": 0,
                 "links": [
-                  7
+                  5
                 ]
               }
             ],
-            "title": "07  Transcribe",
+            "title": "05  Noise Reduction",
+            "widgets_values": [
+              true,
+              8,
+              -50,
+              true,
+              55
+            ],
+            "widgets_values_named": {
+              "enabled": true,
+              "reduction_db": 8,
+              "floor_db": -50,
+              "track_noise": true,
+              "highpass_hz": 55
+            },
             "color": "#24473e",
             "bgcolor": "#17332c"
           },
@@ -818,7 +751,7 @@
             "id": 6,
             "type": "GSVAudioSliceSpeech",
             "pos": [
-              425,
+              790,
               0
             ],
             "size": [
@@ -925,122 +858,40 @@
             "bgcolor": "#17332c"
           },
           {
-            "id": 10,
-            "type": "GSVPathAcoustic",
+            "id": 24,
+            "type": "Note",
+            "title": "New recordings only",
             "pos": [
-              850,
-              0
+              790,
+              305
             ],
             "size": [
-              310,
-              230
+              325,
+              192
             ],
             "flags": {},
-            "order": 8,
+            "order": 5,
             "mode": 0,
-            "properties": {
-              "Node name for S&R": "GSVPathAcoustic"
-            },
-            "inputs": [
-              {
-                "label": "features",
-                "localized_name": "features",
-                "name": "features",
-                "type": "GSV_FEATURES",
-                "link": 9
-              }
-            ],
-            "outputs": [
-              {
-                "label": "sovits_result",
-                "localized_name": "sovits_result",
-                "name": "sovits_result",
-                "type": "GSV_S2",
-                "slot_index": 0,
-                "links": [
-                  10
-                ]
-              }
-            ],
-            "title": "10  Train SoVITS",
+            "properties": {},
+            "inputs": [],
+            "outputs": [],
             "widgets_values": [
-              10,
-              2,
-              true,
-              0.0001,
-              0.4,
-              0
+              "Trim, isolate, clean and slice the recording.\nTurn off separation for clean speech.\n\nFor saved WAVs, open Training and select\nSlice only or a saved Epoch. All five\npreprocessing stages will be skipped."
             ],
-            "widgets_values_named": {
-              "epochs": 10,
-              "batch_size": 2,
-              "fp16": true,
-              "learning_rate": 0.0001,
-              "text_lr_ratio": 0.4,
-              "save_every": 0
-            },
-            "color": "#24473e",
-            "bgcolor": "#17332c"
-          },
-          {
-            "id": 11,
-            "type": "GSVPathSemantic",
-            "pos": [
-              850,
-              320
-            ],
-            "size": [
-              310,
-              195
-            ],
-            "flags": {},
-            "order": 9,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "GSVPathSemantic"
-            },
-            "inputs": [
-              {
-                "label": "sovits_result",
-                "localized_name": "sovits_result",
-                "name": "sovits_result",
-                "type": "GSV_S2",
-                "link": 10
-              }
-            ],
-            "outputs": [
-              {
-                "label": "weights",
-                "localized_name": "weights",
-                "name": "weights",
-                "type": "GSV_PAIR",
-                "slot_index": 0,
-                "links": [
-                  11
-                ]
-              }
-            ],
-            "title": "11  Train GPT",
-            "widgets_values": [
-              10,
-              2,
-              true,
-              false,
-              0
-            ],
-            "widgets_values_named": {
-              "epochs": 10,
-              "batch_size": 2,
-              "fp16": true,
-              "DPO": false,
-              "save_every": 0
-            },
-            "color": "#24473e",
-            "bgcolor": "#17332c"
+            "color": "#283f4c",
+            "bgcolor": "#182936"
           }
         ],
         "groups": [],
         "links": [
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
           {
             "id": 3,
             "origin_id": 3,
@@ -1058,20 +909,569 @@
             "type": "AUDIO"
           },
           {
-            "id": 2,
-            "origin_id": 2,
+            "id": 5,
+            "origin_id": 5,
             "origin_slot": 0,
-            "target_id": 3,
+            "target_id": 6,
             "target_slot": 0,
             "type": "AUDIO"
           },
           {
+            "id": 6,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "GSV_CLIPS"
+          },
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "AUDIO"
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "id": "5a827ac2-ad39-44bb-89ad-37014007fe98",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 24,
+          "lastLinkId": 55,
+          "lastRerouteId": 0
+        },
+        "revision": 3,
+        "config": {},
+        "name": "Training",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -285,
+            95,
+            205,
+            225
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1280,
+            515,
+            145,
+            75
+          ]
+        },
+        "inputs": [
+          {
+            "id": "6b7e71d3-ab60-4ee1-bdc8-4b3a6c3770c0",
+            "name": "clips",
+            "type": "GSV_CLIPS",
+            "linkIds": [
+              43
+            ],
+            "localized_name": "clips",
+            "label": "clips",
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "9cfe8518-323f-5374-b2a5-05946979cae8",
+            "name": "start_from",
+            "type": "COMBO",
+            "linkIds": [
+              51
+            ],
+            "pos": [
+              51,
+              48
+            ]
+          },
+          {
+            "id": "29286f6b-4b5c-5822-ab1d-fa05cd34db31",
+            "name": "character_name",
+            "type": "STRING",
+            "linkIds": [
+              52
+            ],
+            "pos": [
+              51,
+              72
+            ]
+          },
+          {
+            "id": "a65b2a17-56ba-5896-bb19-3d76c64f39f0",
+            "name": "additional_epochs",
+            "type": "INT",
+            "linkIds": [
+              53
+            ],
+            "pos": [
+              51,
+              96
+            ]
+          },
+          {
+            "id": "1ec704a5-36e1-5d19-babd-39e4a7d576cd",
+            "name": "save_every",
+            "type": "INT",
+            "linkIds": [
+              54
+            ],
+            "pos": [
+              51,
+              120
+            ]
+          },
+          {
+            "id": "6bec6473-63c5-507e-b2a0-7fcba7409930",
+            "name": "save_training_state",
+            "type": "BOOLEAN",
+            "linkIds": [
+              55
+            ],
+            "pos": [
+              51,
+              144
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "f79c32c3-2f19-46a2-9b6b-9b5dcf13979d",
+            "name": "status",
+            "type": "STRING",
+            "linkIds": [
+              50
+            ],
+            "localized_name": "status",
+            "label": "status",
+            "pos": [
+              24,
+              24
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
             "id": 7,
+            "type": "GSVPathTranscribe",
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              310,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVPathTranscribe"
+            },
+            "inputs": [
+              {
+                "label": "clips",
+                "localized_name": "clips",
+                "name": "clips",
+                "type": "GSV_CLIPS",
+                "link": 43
+              }
+            ],
+            "outputs": [
+              {
+                "label": "annotations",
+                "localized_name": "annotations",
+                "name": "annotations",
+                "type": "GSV_LABELS",
+                "slot_index": 0,
+                "links": [
+                  49
+                ]
+              }
+            ],
+            "title": "01  Transcribe New Clips",
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 22,
+            "flags": {},
+            "mode": 0,
+            "order": 1,
+            "color": "#594527",
+            "bgcolor": "#392e20",
+            "type": "GSVTrainingSession",
+            "title": "02  Training Session  |  Auto Save",
+            "pos": [
+              0,
+              168
+            ],
+            "size": [
+              405,
+              225
+            ],
+            "properties": {
+              "Node name for S&R": "GSVTrainingSession"
+            },
+            "widgets_values": [
+              "New audio",
+              "MyVoice",
+              3,
+              1,
+              true
+            ],
+            "widgets_values_named": {
+              "start_from": "New audio",
+              "character_name": "MyVoice",
+              "additional_epochs": 3,
+              "save_every": 1,
+              "save_training_state": true
+            },
+            "inputs": [
+              {
+                "name": "new_audio",
+                "type": "GSV_LABELS",
+                "link": 49,
+                "shape": 7
+              },
+              {
+                "name": "start_from",
+                "type": "COMBO",
+                "link": 51,
+                "widget": {
+                  "name": "start_from"
+                }
+              },
+              {
+                "name": "character_name",
+                "type": "STRING",
+                "link": 52,
+                "widget": {
+                  "name": "character_name"
+                }
+              },
+              {
+                "name": "additional_epochs",
+                "type": "INT",
+                "link": 53,
+                "widget": {
+                  "name": "additional_epochs"
+                }
+              },
+              {
+                "name": "save_every",
+                "type": "INT",
+                "link": 54,
+                "widget": {
+                  "name": "save_every"
+                }
+              },
+              {
+                "name": "save_training_state",
+                "type": "BOOLEAN",
+                "link": 55,
+                "widget": {
+                  "name": "save_training_state"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "session",
+                "type": "GSV_SESSION",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "id": 8,
+            "type": "GSVSessionReview",
+            "pos": [
+              475,
+              0
+            ],
+            "size": [
+              345,
+              338
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVSessionReview"
+            },
+            "inputs": [
+              {
+                "name": "session",
+                "type": "GSV_SESSION",
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "dataset",
+                "type": "GSV_TRAIN",
+                "slot_index": 0,
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "title": "03  Review Dataset",
+            "widgets_values": [
+              "Full training",
+              "v2Pro",
+              0,
+              ""
+            ],
+            "widgets_values_named": {
+              "mode": "Full training",
+              "version": "v2Pro",
+              "reference_0_auto": 0,
+              "corrections": ""
+            },
+            "color": "#463b5b",
+            "bgcolor": "#30273d"
+          },
+          {
+            "id": 9,
+            "type": "GSVSessionExtract",
+            "pos": [
+              475,
+              425
+            ],
+            "size": [
+              345,
+              85
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVSessionExtract"
+            },
+            "inputs": [
+              {
+                "name": "dataset",
+                "type": "GSV_TRAIN",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "features",
+                "type": "GSV_FEATURES",
+                "slot_index": 0,
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "title": "04  Extract Features",
+            "color": "#24473e",
+            "bgcolor": "#17332c",
+            "widgets_values": [],
+            "widgets_values_named": {}
+          },
+          {
+            "id": 10,
+            "type": "GSVSessionAcoustic",
+            "pos": [
+              900,
+              0
+            ],
+            "size": [
+              310,
+              185
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVSessionAcoustic"
+            },
+            "inputs": [
+              {
+                "name": "features",
+                "type": "GSV_FEATURES",
+                "link": 9
+              }
+            ],
+            "outputs": [
+              {
+                "name": "sovits_result",
+                "type": "GSV_S2",
+                "slot_index": 0,
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "title": "05  Train SoVITS",
+            "widgets_values": [
+              2,
+              true,
+              0.0001,
+              0.4
+            ],
+            "widgets_values_named": {
+              "batch_size": 2,
+              "fp16": true,
+              "learning_rate": 0.0001,
+              "text_lr_ratio": 0.4
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 11,
+            "type": "GSVSessionSemantic",
+            "pos": [
+              900,
+              265
+            ],
+            "size": [
+              310,
+              160
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVSessionSemantic"
+            },
+            "inputs": [
+              {
+                "name": "sovits_result",
+                "type": "GSV_S2",
+                "link": 10
+              }
+            ],
+            "outputs": [
+              {
+                "name": "weights",
+                "type": "GSV_PAIR",
+                "slot_index": 0,
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "title": "06  Train GPT",
+            "widgets_values": [
+              2,
+              true,
+              true
+            ],
+            "widgets_values_named": {
+              "batch_size": 2,
+              "fp16": true,
+              "DPO": true
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 12,
+            "type": "GSVSessionReport",
+            "pos": [
+              900,
+              515
+            ],
+            "size": [
+              310,
+              85
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVSessionReport"
+            },
+            "inputs": [
+              {
+                "name": "weights",
+                "type": "GSV_PAIR",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "name": "status",
+                "type": "STRING",
+                "slot_index": 0,
+                "links": [
+                  50
+                ]
+              }
+            ],
+            "title": "07  Verify Saved Epochs",
+            "widgets_values": [],
+            "widgets_values_named": {},
+            "color": "#463b5b",
+            "bgcolor": "#30273d"
+          },
+          {
+            "id": 23,
+            "type": "Note",
+            "title": "Auto Save  |  Shared by both models",
+            "pos": [
+              0,
+              475
+            ],
+            "size": [
+              405,
+              262
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "properties": {},
+            "inputs": [],
+            "outputs": [],
+            "widgets_values": [
+              "Full training saves SoVITS first, then GPT.\nOnly completed pairs appear in start_from.\n\nsave_every = 1 saves every epoch.\nsave_every = 0 saves only the final epoch.\nExample: start at 3, add 5, save every 2.\nThe saved epochs are 5, 7 and 8.\n\nTraining state includes optimizer data.\nTurn it off for compact weight-only saves.\nRefresh the list after training."
+            ],
+            "color": "#283f4c",
+            "bgcolor": "#182936"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 43,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "GSV_CLIPS"
+          },
+          {
+            "id": 49,
             "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "GSV_LABELS"
+          },
+          {
+            "id": 7,
+            "origin_id": 22,
             "origin_slot": 0,
             "target_id": 8,
             "target_slot": 0,
-            "type": "GSV_LABELS"
+            "type": "GSV_SESSION"
           },
           {
             "id": 8,
@@ -1080,22 +1480,6 @@
             "target_id": 9,
             "target_slot": 0,
             "type": "GSV_TRAIN"
-          },
-          {
-            "id": 6,
-            "origin_id": 6,
-            "origin_slot": 0,
-            "target_id": 7,
-            "target_slot": 0,
-            "type": "GSV_CLIPS"
-          },
-          {
-            "id": 5,
-            "origin_id": 5,
-            "origin_slot": 0,
-            "target_id": 6,
-            "target_slot": 0,
-            "type": "AUDIO"
           },
           {
             "id": 9,
@@ -1117,17 +1501,57 @@
             "id": 11,
             "origin_id": 11,
             "origin_slot": 0,
-            "target_id": -20,
+            "target_id": 12,
             "target_slot": 0,
             "type": "GSV_PAIR"
           },
           {
-            "id": 1,
-            "origin_id": -10,
+            "id": 50,
+            "origin_id": 12,
             "origin_slot": 0,
-            "target_id": 2,
+            "target_id": -20,
             "target_slot": 0,
-            "type": "AUDIO"
+            "type": "STRING"
+          },
+          {
+            "id": 51,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 22,
+            "target_slot": 1,
+            "type": "COMBO"
+          },
+          {
+            "id": 52,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 22,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 53,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 22,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 54,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 22,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 55,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 22,
+            "target_slot": 5,
+            "type": "BOOLEAN"
           }
         ],
         "extra": {}
@@ -1137,10 +1561,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.74,
+      "scale": 0.78,
       "offset": [
-        522,
-        100
+        78,
+        125
       ]
     }
   },

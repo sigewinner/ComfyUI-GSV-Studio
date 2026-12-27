@@ -1,6 +1,6 @@
 {
   "id": "66a029b7-83de-4b65-b539-0c18d27df8c9",
-  "revision": 3,
+  "revision": 4,
   "last_node_id": 15,
   "last_link_id": 41,
   "nodes": [
@@ -205,7 +205,7 @@
       ],
       "size": [
         414,
-        480
+        500
       ],
       "flags": {},
       "order": 3,
@@ -214,7 +214,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "1  INPUT\nLoad a song you have permission to use.\nChoose a saved voice. Run 01 first if needed.\n\n2  CONVERT\nOpen convert to edit the stages. Start with\na 15-second trim. Set duration to 86400\nfor a full song. Use 0 semitones initially.\nSkip separation for isolated vocals.\nVocals and instrumental use separate AUDIO\nconnections. Adjust their levels before mixing.\n\n3  SAVE\nRun to save the mix. For vocals alone, connect\nSinging Voice Conversion to Save Audio.\nOutput: output/audio/gsv/cover_*.flac\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
+        "1  INPUT\nLoad a song you have permission to use.\nAfter training, refresh the model list.\nIn convert, choose a voice and SoVITS epoch.\n\n2  CONVERT\nOpen convert to adjust individual stages.\nPreview a 15-second trim before a full run.\nSet duration to 86400 for a full song.\nStart with 0 semitones. Skip separation for\nisolated vocals. Adjust the separate vocal\nand instrumental levels before mixing.\n\n3  SAVE\nRun to save the mix. For vocals alone, connect\nSinging Voice Conversion to Save Audio.\nOutput: output/audio/gsv/cover_*.flac\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
       ],
       "color": "#243849",
       "bgcolor": "#172633"
@@ -817,7 +817,7 @@
                 ]
               }
             ],
-            "title": "06  Select Voice",
+            "title": "Select Voice  |  SoVITS Epoch",
             "widgets_values": [
               ""
             ],

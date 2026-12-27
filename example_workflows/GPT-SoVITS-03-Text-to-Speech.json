@@ -1,6 +1,6 @@
 {
   "id": "02b91729-bfb6-42eb-b6b0-924bdff2d333",
-  "revision": 1,
+  "revision": 2,
   "last_node_id": 6,
   "last_link_id": 4,
   "nodes": [
@@ -54,7 +54,7 @@
     {
       "id": 2,
       "type": "GSVAudioVoiceModel",
-      "title": "02  Select Voice",
+      "title": "Select Voice  |  SoVITS Epoch",
       "pos": [
         40,
         375
@@ -285,7 +285,7 @@
       ],
       "size": [
         414,
-        480
+        500
       ],
       "flags": {},
       "order": 5,
@@ -294,7 +294,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "1  INPUT\nEnter your script and choose a saved voice.\nRun 01 first if the voice list is empty.\n\n2  SYNTHESIZE\nMatch the language to the script. For mixed\ntext choose Chinese + English. Adjust speed\nand pauses as needed. Auto uses trained GPT\nwhen available and falls back to the v2 base.\nOptional: connect Load Audio to reference_audio\nwith 3 to 10 seconds of authorized speech.\nSet its language and matching transcript.\n\n3  SAVE\nRun and preview the saved speech.\nOutput: output/audio/gsv/tts/\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
+        "1  INPUT\nEnter a script. Refresh the voice list after\ntraining and choose a voice and epoch.\n\n2  SYNTHESIZE\nMatch the language to the script. For mixed\ntext choose Chinese + English.\nAuto prefers the matching GPT epoch, then\nthe latest GPT for this voice, then the v2 base.\nTrained only requires a trained GPT file.\nOptional: connect Load Audio to reference_audio\nwith 3 to 10 seconds of authorized speech.\nSet its language and matching transcript.\n\n3  SAVE\nRun and preview the saved speech.\nOutput: output/audio/gsv/tts/\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
       ],
       "color": "#243849",
       "bgcolor": "#172633"
