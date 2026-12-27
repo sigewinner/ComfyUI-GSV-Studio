@@ -1013,11 +1013,16 @@ def speech_files(weight):
         m=re.search(r"[-_]e(\d+)",f.stem,re.I)
         return (int(m.group(1)) if m else 0,f.stat().st_mtime_ns)
     checkpoints=[f for f in (folder/"GPT").glob("*.ckpt") if f.is_file() and f.resolve().is_relative_to(folder.resolve())]
+    selected=re.search(r"_e(\d+)(?:_s\d+)?$",weight.stem)
+    if selected:
+        same=[f for f in checkpoints if re.search(r"[-_]e"+selected[1]+r"$",f.stem)]
+        if same:
+            checkpoints=same
     return max(checkpoints,key=epoch,default=None),folder/"train_audio"
 
 
 class TextToSpeech(AudioProcessor):
-    DESCRIPTION="Speak text with the portable GPT-SoVITS engine. Auto uses the latest GPT checkpoint of this voice, or the v2 base GPT for SoVITS-only voices."
+    DESCRIPTION="Speak text with the portable GPT-SoVITS engine. Auto prefers the matching GPT epoch, then the latest checkpoint, or the v2 base GPT for SoVITS-only voices."
     @classmethod
     def INPUT_TYPES(cls):
         languages=["Chinese","Chinese + English","English","Japanese","Auto"]
@@ -1073,3 +1078,8 @@ class TextToSpeech(AudioProcessor):
 
 NODE_CLASS_MAPPINGS["GSVAudioTextToSpeech"]=TextToSpeech
 NODE_DISPLAY_NAME_MAPPINGS["GSVAudioTextToSpeech"]="GSV - Text to Speech"
+
+from .training import NODES as _training_nodes
+for _id, (_class, _title) in _training_nodes.items():
+    NODE_CLASS_MAPPINGS["GSV"+_id] = _class
+    NODE_DISPLAY_NAME_MAPPINGS["GSV"+_id] = "GSV - "+_title

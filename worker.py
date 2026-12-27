@@ -337,6 +337,63 @@ def features():
     (JOB/"6-name2semantic.tsv").write_text("\n".join(rows)+"\n",encoding="utf8")
     progress(4,4)
 
+def resume_payload(stage):
+    state=CFG.get("resume_state")
+    if not state:
+        return None
+    data=torch.load(state,map_location="cpu",weights_only=True)
+    if (data["epoch"],data["version"],data["stage"])!=(CFG["start"],CFG["version"],stage):
+        raise ValueError("Wrong epoch, version or training stage in saved state.")
+    print("Restoring training state",stage,data["epoch"],flush=True)
+    return data
+
+
+def read_weights(path):
+    import io
+    from utils import HParams
+    # The Pro export replaces the two ZIP signature bytes with its version.
+    with open(path,"rb") as f:
+        header=f.read(2)
+        data=io.BytesIO(b"PK"+f.read()) if header in (b"05",b"06") else path
+    with torch.serialization.safe_globals([HParams]):
+        return torch.load(data,map_location="cpu",weights_only=True)["weight"]
+
+
+def publish_epoch(stage,epoch,file,make_state):
+    if not CFG.get("destination"):
+        return
+    dest=Path(CFG["destination"])
+    name=dest.name
+    target=dest/("sovits" if stage=="s2" else "GPT")/file.name.replace("voice",name,1)
+    state=dest/"training_state"/f"{stage}_e{epoch}.pt"
+    def install(path,write):
+        import tempfile
+        path.parent.mkdir(parents=True,exist_ok=True)
+        if path.exists():
+            raise FileExistsError(path)
+        with tempfile.TemporaryDirectory(prefix=".writing-",dir=path.parent) as tmp:
+            part=Path(tmp)/"snapshot.tmp"
+            write(part)
+            if os.name=="nt":
+                part.rename(path)
+            else:
+                os.link(part,path)
+    if CFG["save_state"]:
+        data=make_state()
+        data.update(version=CFG["version"],stage=stage,epoch=epoch,
+                    cpu_rng=torch.get_rng_state(),gpu_rng=torch.cuda.get_rng_state())
+        install(state,lambda part:torch.save(data,part))
+    import shutil
+    install(target,lambda part:shutil.copyfile(file,part))
+    file.unlink()
+    print("Saved",target,flush=True)
+
+
+def restore_rng(data):
+    torch.set_rng_state(data["cpu_rng"])
+    torch.cuda.set_rng_state(data["gpu_rng"])
+
+
 def train_s2():
     import logging
     ver=CFG["version"]
@@ -351,7 +408,8 @@ def train_s2():
     # Shorter adversarial windows reduce peak VRAM on 8 GB cards.
     if torch.cuda.get_device_properties(0).total_memory <= 9*1024**3:
         cfg["train"]["segment_size"]=10240
-    epochs=CFG["epochs"]
+    start=CFG.get("start",0)
+    epochs=start+CFG["epochs"]
     g,d=base_weights(ver)
     cfg["train"].update(epochs=epochs,batch_size=CFG["batch"],learning_rate=CFG["lr"],
                         text_low_lr_rate=CFG["text_lr"],gpu_numbers="0",fp16_run=CFG["half"],
@@ -404,6 +462,15 @@ def train_s2():
         print(file,model.load_state_dict(state,strict=False))
         model.cuda()
     del state
+    restored=resume_payload("s2")
+    if restored:
+        gen.load_state_dict(restored["generator"])
+        disc.load_state_dict(restored["discriminator"])
+    elif CFG.get("initial"):
+        missing,extra=gen.load_state_dict(read_weights(CFG["initial"]),strict=False)
+        if extra or any(not k.startswith("enc_q.") for k in missing):
+            raise RuntimeError("The selected SoVITS weights do not match this architecture.")
+        print("Loaded exported SoVITS weights",CFG["initial"])
     small=list(gen.enc_p.text_embedding.parameters())+list(gen.enc_p.encoder_text.parameters())+list(gen.enc_p.mrte.parameters())
     ids={id(p) for p in small}
     groups=[{"params":[p for p in gen.parameters() if p.requires_grad and id(p) not in ids]},
@@ -412,21 +479,41 @@ def train_s2():
           for p in [groups,disc.parameters()]]
     sched=[torch.optim.lr_scheduler.ExponentialLR(o,gamma=h.train.lr_decay) for o in opts]
     scaler=t.GradScaler(enabled=h.train.fp16_run)
+    if restored:
+        for obj,data in zip(opts,restored["optimizers"]):
+            obj.load_state_dict(data)
+        for obj,data in zip(sched,restored["schedulers"]):
+            obj.load_state_dict(data)
+        if restored["scaler"] and scaler.is_enabled():
+            scaler.load_state_dict(restored["scaler"])
+        t.global_step=restored["step"]
+        restore_rng(restored)
+        del restored, data
+    elif start:
+        t.global_step=CFG.get("previous_steps") or start*len(loader)
+        for lr in sched:
+            lr.last_epoch=start
+            for group in lr.optimizer.param_groups:
+                group["lr"]*=h.train.lr_decay**start
+    start_step=t.global_step
+    def training_state():
+        return dict(generator=gen.state_dict(),discriminator=disc.state_dict(),
+                    optimizers=[opt.state_dict() for opt in opts],
+                    schedulers=[s.state_dict() for s in sched],scaler=scaler.state_dict(),step=t.global_step)
     log=logging.getLogger("GSV")
     log.setLevel(logging.INFO)
     log.addHandler(logging.StreamHandler())
     writer=t.SummaryWriter(str(JOB/"events"))
     def report_step(opt,args,kwargs):
         if t.global_step%5==0:
-            progress(t.global_step,epochs*len(loader))
+            progress(t.global_step-start_step,CFG["epochs"]*len(loader))
     opts[0].register_step_post_hook(report_step)
     opts[0].register_step_post_hook(lambda opt,*_: opt.zero_grad(set_to_none=True))
-    # Use the original training step on one card, export the inference weights only.
-    for epoch in range(1,epochs+1):
+    for epoch in range(start+1,epochs+1):
         t.train_and_evaluate(0,epoch,h,[gen,disc],opts,sched,scaler,[loader,None],log,[writer,None])
         for lr in sched:
             lr.step()
-        if epoch==epochs or (CFG["save_every"] and epoch%CFG["save_every"]==0):
+        if epoch==epochs or (CFG["save_every"] and (epoch-start)%CFG["save_every"]==0):
             if not all(torch.isfinite(p).all() for p in gen.parameters()):
                 raise ValueError("Non-finite SoVITS parameters. Lower the learning rate.")
             os.chdir(JOB)
@@ -434,7 +521,8 @@ def train_s2():
                            model_version=ver if "Pro" in ver else None)
             if result!="Success.":
                 raise RuntimeError(result)
-        progress(epoch,epochs)
+            publish_epoch("s2",epoch,JOB/f"voice_e{epoch}_s{t.global_step}.pth",training_state)
+        progress(epoch-start,CFG["epochs"])
     writer.close()
 
 def train_s1():
@@ -445,26 +533,54 @@ def train_s1():
     src=Path(CFG["features"])
     cfg=yaml.safe_load((TARGET/"configs/s1longer-v2.yaml").read_text(encoding="utf8"))
     cfg["pretrained_s1"]=str(next((PRE/"gsv-v2final-pretrained").glob("s1*.ckpt")))
-    cfg["train"].update(batch_size=CFG["batch"],epochs=CFG["epochs"],if_dpo=CFG["dpo"])
+    start=CFG.get("start",0)
+    cfg["train"].update(batch_size=CFG["batch"],epochs=start+CFG["epochs"],if_dpo=CFG["dpo"])
     cfg["data"]["num_workers"]=0
     seed_everything(cfg["train"]["seed"])
     ds=Text2SemanticDataset(str(src/"2-name2text.txt"),str(src/"6-name2semantic.tsv"))
     loader=torch.utils.data.DataLoader(ds,batch_size=CFG["batch"],shuffle=True,collate_fn=ds.collate,num_workers=0)
     net=Text2SemanticLightningModule(cfg,JOB)
+    restored=resume_payload("s1")
+    if restored:
+        net.load_state_dict(restored.pop("model"))
+    elif CFG.get("initial"):
+        net.load_state_dict(read_weights(CFG["initial"]))
+        print("Loaded exported GPT weights",CFG["initial"])
     class Export(Callback):
+        def on_train_start(self,trainer,pl_module):
+            if not restored:
+                return
+            trainer.optimizers[0].load_state_dict(restored["optimizer"])
+            pl_module.lr_schedulers().load_state_dict(restored["scheduler"])
+            scaler=getattr(trainer.precision_plugin,"scaler",None)
+            if scaler and restored["scaler"]:
+                scaler.load_state_dict(restored["scaler"])
+            for n,p in pl_module.named_parameters():
+                if n in restored["grads"]:
+                    p.grad=restored["grads"][n].to(p.device)
+            restore_rng(restored)
+            restored.clear()
+        def capture(self,trainer,model):
+            scaler=getattr(trainer.precision_plugin,"scaler",None)
+            return dict(model=model.state_dict(),optimizer=trainer.optimizers[0].state_dict(),
+                        scheduler=model.lr_schedulers().state_dict(),scaler=scaler.state_dict() if scaler else {},
+                        grads={k:v.grad.detach() for k,v in model.named_parameters() if v.grad is not None})
+
         def on_train_batch_end(self,trainer,pl_module,outputs,batch,batch_idx):
             if batch_idx%5==0:
                 progress(trainer.current_epoch*len(loader)+batch_idx,CFG["epochs"]*len(loader))
         def on_train_epoch_end(self,trainer,pl_module):
-            epoch=trainer.current_epoch+1
-            if epoch==CFG["epochs"] or (CFG["save_every"] and epoch%CFG["save_every"]==0):
+            local=trainer.current_epoch+1
+            epoch=start+local
+            if local==CFG["epochs"] or (CFG["save_every"] and local%CFG["save_every"]==0):
                 if not trainer.global_step:
                     raise RuntimeError("No optimizer steps completed. Reduce batch size.")
                 weights={k:v.detach().cpu().half() for k,v in pl_module.state_dict().items()}
                 if not all(torch.isfinite(v).all() for v in weights.values()):
                     raise ValueError("Non-finite GPT weights.")
                 torch.save(dict(weight=weights,config=cfg,info=f"GPT-e{epoch}"),JOB/f"voice-e{epoch}.ckpt")
-            progress(epoch,CFG["epochs"])
+                publish_epoch("s1",epoch,JOB/f"voice-e{epoch}.ckpt",lambda:self.capture(trainer,pl_module))
+            progress(local,CFG["epochs"])
     trainer=Trainer(accelerator="gpu",devices=1,max_epochs=CFG["epochs"],logger=False,
                     enable_checkpointing=False,default_root_dir=str(JOB),callbacks=[Export()],
                     precision="16-mixed" if CFG["half"] else "32-true",
@@ -662,6 +778,10 @@ def speak():
 
 if __name__=="__main__":
     {"speech":speak,"retune":retune,"split":split,"slice":slice_audio,"asr":transcribe,"features":features,"s2":train_s2,"s1":train_s1,"convert":convert}[REQUEST.stem]()
-
-
-
+    # All files have been closed and the trainer returned successfully. Avoid
+    # Windows CUDA DLL finalizers crashing the isolated process on shutdown.
+    if os.name=="nt" and REQUEST.stem in ("s1","s2") and CFG.get("destination"):
+        torch.cuda.synchronize()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)

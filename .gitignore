@@ -15,3 +15,9 @@ models/
 input/
 output/
 temp/
+*.pt
+training_state/
+slice/
+train_audio/
+labels.json
+session.json

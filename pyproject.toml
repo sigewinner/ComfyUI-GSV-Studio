@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-gsv-studio"
-version = "1.0.0"
+version = "1.1.0"
 description = "Unofficial ComfyUI integration of GPT-SoVITS for training, singing voice conversion and speech synthesis"
 readme = "README.md"
 license = {file = "LICENSE"}
