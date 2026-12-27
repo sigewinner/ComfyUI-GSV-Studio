@@ -1,0 +1,1302 @@
+{
+  "id": "66a029b7-83de-4b65-b539-0c18d27df8c9",
+  "revision": 3,
+  "last_node_id": 15,
+  "last_link_id": 41,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadAudio",
+      "pos": [
+        343.9270567830331,
+        68.5
+      ],
+      "size": [
+        310,
+        195
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "01  Load Audio",
+      "widgets_values": [
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "audio": "",
+        "upload": ""
+      },
+      "color": "#264356",
+      "bgcolor": "#182b38"
+    },
+    {
+      "id": 9,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        1266.7807283513598,
+        68.5
+      ],
+      "size": [
+        310,
+        136
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced"
+      },
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 15
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "12  Save Audio",
+      "widgets_values": [
+        "audio/gsv/cover",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/gsv/cover",
+        "format": "flac"
+      },
+      "color": "#264356",
+      "bgcolor": "#182b38"
+    },
+    {
+      "id": 14,
+      "type": "0879cb82-8243-431d-a1dc-751172198107",
+      "pos": [
+        719.7064115355481,
+        68.5
+      ],
+      "size": [
+        481.2949620632966,
+        468.6068003868759
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "previewExposures": [
+          {
+            "name": "audioUI",
+            "sourceNodeId": "10",
+            "sourcePreviewName": "audioUI"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 14
+        },
+        {
+          "name": "voice",
+          "type": "COMBO",
+          "widget": {
+            "name": "voice"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "convert",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "voice": ""
+      },
+      "shape": 2
+    },
+    {
+      "id": 15,
+      "type": "Note",
+      "title": "02  Song Cover  |  Quick Start",
+      "pos": [
+        -113.0729432169669,
+        68.5
+      ],
+      "size": [
+        414,
+        480
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "1  INPUT\nLoad a song you have permission to use.\nChoose a saved voice. Run 01 first if needed.\n\n2  CONVERT\nOpen convert to edit the stages. Start with\na 15-second trim. Set duration to 86400\nfor a full song. Use 0 semitones initially.\nSkip separation for isolated vocals.\nVocals and instrumental use separate AUDIO\nconnections. Adjust their levels before mixing.\n\n3  SAVE\nRun to save the mix. For vocals alone, connect\nSinging Voice Conversion to Save Audio.\nOutput: output/audio/gsv/cover_*.flac\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
+      ],
+      "color": "#243849",
+      "bgcolor": "#172633"
+    }
+  ],
+  "links": [
+    [
+      14,
+      1,
+      0,
+      14,
+      0,
+      "AUDIO"
+    ],
+    [
+      15,
+      14,
+      0,
+      9,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "0879cb82-8243-431d-a1dc-751172198107",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 14,
+          "lastLinkId": 41,
+          "lastRerouteId": 0
+        },
+        "revision": 2,
+        "config": {},
+        "name": "convert",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -188,
+            297.5,
+            128,
+            100
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1950,
+            313.5,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "b480c587-dca4-44a7-8c0e-1fed2de9ea8f",
+            "name": "audio",
+            "type": "AUDIO",
+            "linkIds": [
+              1,
+              5
+            ],
+            "localized_name": "audio",
+            "pos": [
+              -59.99991711979217,
+              327.4999927700244
+            ]
+          },
+          {
+            "id": "82ba276b-00f9-44b1-b94b-743037a6c676",
+            "name": "voice",
+            "type": "COMBO",
+            "linkIds": [
+              41
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "164e9e25-bc66-42e5-8946-0dd3a5dded6d",
+            "name": "AUDIO",
+            "type": "AUDIO",
+            "linkIds": [
+              13
+            ],
+            "localized_name": "AUDIO",
+            "pos": [
+              1950,
+              343.4999927700244
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 5,
+            "type": "GSVAudioNoiseReduction",
+            "pos": [
+              390,
+              540
+            ],
+            "size": [
+              310,
+              185
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVAudioNoiseReduction"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 4
+              },
+              {
+                "localized_name": "enabled",
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "enabled"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "reduction_db",
+                "name": "reduction_db",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "reduction_db"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "floor_db",
+                "name": "floor_db",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "floor_db"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "track_noise",
+                "name": "track_noise",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "track_noise"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "highpass_hz",
+                "name": "highpass_hz",
+                "type": "INT",
+                "widget": {
+                  "name": "highpass_hz"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "title": "05  Noise Reduction",
+            "widgets_values": [
+              true,
+              8,
+              -50,
+              false,
+              55
+            ],
+            "widgets_values_named": {
+              "enabled": true,
+              "reduction_db": 8,
+              "floor_db": -50,
+              "track_noise": false,
+              "highpass_hz": 55
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 4,
+            "type": "GSVAudioRemoveReverb",
+            "pos": [
+              390,
+              280
+            ],
+            "size": [
+              310,
+              185
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVAudioRemoveReverb"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 3
+              },
+              {
+                "localized_name": "enabled",
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "enabled"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "echo_model",
+                "name": "echo_model",
+                "type": "COMBO",
+                "widget": {
+                  "name": "echo_model"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "strength",
+                "name": "strength",
+                "type": "INT",
+                "widget": {
+                  "name": "strength"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "tta",
+                "name": "tta",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tta"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "wet_mix",
+                "name": "wet_mix",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "wet_mix"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "title": "04  Remove Reverb",
+            "widgets_values": [
+              true,
+              "VR-DeEchoNormal",
+              10,
+              false,
+              0.85
+            ],
+            "widgets_values_named": {
+              "enabled": true,
+              "echo_model": "VR-DeEchoNormal",
+              "strength": 10,
+              "tta": false,
+              "wet_mix": 0.85
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 7,
+            "type": "GSVAudioSingingConversion",
+            "pos": [
+              790,
+              245
+            ],
+            "size": [
+              310,
+              335
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVAudioSingingConversion"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 6
+              },
+              {
+                "localized_name": "voice",
+                "name": "voice",
+                "type": "GSV_ROLE",
+                "link": 7
+              },
+              {
+                "localized_name": "pitch_follow",
+                "name": "pitch_follow",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "pitch_follow"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "semitones",
+                "name": "semitones",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "semitones"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "mandarin_asr",
+                "name": "mandarin_asr",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "mandarin_asr"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "chunk_seconds",
+                "name": "chunk_seconds",
+                "type": "INT",
+                "widget": {
+                  "name": "chunk_seconds"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "gate_db",
+                "name": "gate_db",
+                "type": "INT",
+                "widget": {
+                  "name": "gate_db"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "noise_scale",
+                "name": "noise_scale",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "noise_scale"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "random_seed",
+                "name": "random_seed",
+                "type": "INT",
+                "widget": {
+                  "name": "random_seed"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "ref_start_seconds",
+                "name": "ref_start_seconds",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "ref_start_seconds"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "ref_duration_seconds",
+                "name": "ref_duration_seconds",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "ref_duration_seconds"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "title": "07  Singing Voice Conversion",
+            "widgets_values": [
+              0.9,
+              0,
+              false,
+              10,
+              -43,
+              0.28,
+              42,
+              0,
+              8
+            ],
+            "widgets_values_named": {
+              "pitch_follow": 0.9,
+              "semitones": 0,
+              "mandarin_asr": false,
+              "chunk_seconds": 10,
+              "gate_db": -43,
+              "noise_scale": 0.28,
+              "random_seed": 42,
+              "ref_start_seconds": 0,
+              "ref_duration_seconds": 8
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 3,
+            "type": "GSVAudioVocalSeparation",
+            "pos": [
+              390,
+              0
+            ],
+            "size": [
+              310,
+              200
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVAudioVocalSeparation"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 2
+              },
+              {
+                "localized_name": "enabled",
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "enabled"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "COMBO",
+                "widget": {
+                  "name": "model"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bs_overlap",
+                "name": "bs_overlap",
+                "type": "INT",
+                "widget": {
+                  "name": "bs_overlap"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "hp_strength",
+                "name": "hp_strength",
+                "type": "INT",
+                "widget": {
+                  "name": "hp_strength"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "hp_tta",
+                "name": "hp_tta",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "hp_tta"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "vocals",
+                "name": "vocals",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  3
+                ]
+              },
+              {
+                "localized_name": "instrumental",
+                "name": "instrumental",
+                "type": "AUDIO",
+                "slot_index": 1,
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "title": "03  Vocal Separation",
+            "widgets_values": [
+              true,
+              "HP5_only_main_vocal",
+              2,
+              10,
+              false
+            ],
+            "widgets_values_named": {
+              "enabled": true,
+              "model": "HP5_only_main_vocal",
+              "bs_overlap": 2,
+              "hp_strength": 10,
+              "hp_tta": false
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 6,
+            "type": "GSVAudioVoiceModel",
+            "pos": [
+              790,
+              0
+            ],
+            "size": [
+              310,
+              130
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "GSVAudioVoiceModel"
+            },
+            "inputs": [
+              {
+                "localized_name": "voice",
+                "name": "voice",
+                "type": "COMBO",
+                "widget": {
+                  "name": "voice"
+                },
+                "link": 41
+              },
+              {
+                "localized_name": "reference_audio",
+                "name": "reference_audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "voice",
+                "name": "voice",
+                "type": "GSV_ROLE",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "06  Select Voice",
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "voice": ""
+            },
+            "color": "#24473e",
+            "bgcolor": "#17332c"
+          },
+          {
+            "id": 8,
+            "type": "AudioAdjustVolume",
+            "pos": [
+              1190,
+              270
+            ],
+            "size": [
+              310,
+              95
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "AudioAdjustVolume"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 8
+              },
+              {
+                "localized_name": "volume",
+                "name": "volume",
+                "type": "INT",
+                "widget": {
+                  "name": "volume"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "title": "08  Vocal Volume",
+            "widgets_values": [
+              1
+            ],
+            "widgets_values_named": {
+              "volume": 1
+            },
+            "color": "#264356",
+            "bgcolor": "#182b38"
+          },
+          {
+            "id": 11,
+            "type": "AudioAdjustVolume",
+            "pos": [
+              1190,
+              20
+            ],
+            "size": [
+              310,
+              95
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "AudioAdjustVolume"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 9
+              },
+              {
+                "localized_name": "volume",
+                "name": "volume",
+                "type": "INT",
+                "widget": {
+                  "name": "volume"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "title": "09  Instrumental Volume",
+            "widgets_values": [
+              0
+            ],
+            "widgets_values_named": {
+              "volume": 0
+            },
+            "color": "#264356",
+            "bgcolor": "#182b38"
+          },
+          {
+            "id": 2,
+            "type": "TrimAudioDuration",
+            "pos": [
+              0,
+              280
+            ],
+            "size": [
+              310,
+              110
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "TrimAudioDuration"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 1
+              },
+              {
+                "localized_name": "start_index",
+                "name": "start_index",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "start_index"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "duration",
+                "name": "duration",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "duration"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "02  Trim Audio Duration",
+            "widgets_values": [
+              0,
+              86400
+            ],
+            "widgets_values_named": {
+              "start_index": 0,
+              "duration": 86400
+            },
+            "color": "#264356",
+            "bgcolor": "#182b38"
+          },
+          {
+            "id": 10,
+            "type": "PreviewAudio",
+            "pos": [
+              0,
+              498
+            ],
+            "size": [
+              310,
+              140
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "PreviewAudio"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 5
+              },
+              {
+                "localized_name": "audioUI",
+                "name": "audioUI",
+                "type": "AUDIO_UI",
+                "widget": {
+                  "name": "audioUI"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": []
+              }
+            ],
+            "title": "Preview Source",
+            "widgets_values": [],
+            "widgets_values_named": {},
+            "color": "#264356",
+            "bgcolor": "#182b38"
+          },
+          {
+            "id": 12,
+            "type": "AudioMerge",
+            "pos": [
+              1580,
+              115
+            ],
+            "size": [
+              310,
+              120
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "AudioMerge"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio1",
+                "name": "audio1",
+                "type": "AUDIO",
+                "link": 10
+              },
+              {
+                "localized_name": "audio2",
+                "name": "audio2",
+                "type": "AUDIO",
+                "link": 11
+              },
+              {
+                "localized_name": "merge_method",
+                "name": "merge_method",
+                "type": "COMBO",
+                "widget": {
+                  "name": "merge_method"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  12
+                ]
+              }
+            ],
+            "title": "10  Merge Audio",
+            "widgets_values": [
+              "add"
+            ],
+            "widgets_values_named": {
+              "merge_method": "add"
+            },
+            "color": "#264356",
+            "bgcolor": "#182b38"
+          },
+          {
+            "id": 13,
+            "type": "AudioAdjustVolume",
+            "pos": [
+              1580,
+              330
+            ],
+            "size": [
+              310,
+              95
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "AudioAdjustVolume"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 12
+              },
+              {
+                "localized_name": "volume",
+                "name": "volume",
+                "type": "INT",
+                "widget": {
+                  "name": "volume"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "slot_index": 0,
+                "links": [
+                  13
+                ]
+              }
+            ],
+            "title": "11  Master Volume",
+            "widgets_values": [
+              -1
+            ],
+            "widgets_values_named": {
+              "volume": -1
+            },
+            "color": "#264356",
+            "bgcolor": "#182b38"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 4,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 3,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 6,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 7,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 1,
+            "type": "GSV_ROLE"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 8,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 9,
+            "origin_id": 3,
+            "origin_slot": 1,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 10,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 11,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 1,
+            "type": "AUDIO"
+          },
+          {
+            "id": 12,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 13,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 5,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 41,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "COMBO"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        178.0729432169669,
+        31.5
+      ]
+    }
+  },
+  "version": 0.4
+}

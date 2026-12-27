@@ -1,0 +1,349 @@
+{
+  "id": "02b91729-bfb6-42eb-b6b0-924bdff2d333",
+  "revision": 1,
+  "last_node_id": 6,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "PrimitiveStringMultiline",
+      "title": "01  Script",
+      "pos": [
+        40,
+        90
+      ],
+      "size": [
+        363,
+        202
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "你好，今天的天气真不错。我们一起去散步吧。"
+      ],
+      "widgets_values_named": {
+        "value": "你好，今天的天气真不错。我们一起去散步吧。"
+      },
+      "color": "#264356",
+      "bgcolor": "#182b38",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      }
+    },
+    {
+      "id": 2,
+      "type": "GSVAudioVoiceModel",
+      "title": "02  Select Voice",
+      "pos": [
+        40,
+        375
+      ],
+      "size": [
+        363,
+        126
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "reference_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "voice",
+          "type": "GSV_ROLE",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "voice": ""
+      },
+      "color": "#24473e",
+      "bgcolor": "#17332c",
+      "properties": {
+        "Node name for S&R": "GSVAudioVoiceModel"
+      }
+    },
+    {
+      "id": 3,
+      "type": "GSVAudioTextToSpeech",
+      "title": "03  Text to Speech",
+      "pos": [
+        490,
+        90
+      ],
+      "size": [
+        340,
+        285
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1
+        },
+        {
+          "name": "voice",
+          "type": "GSV_ROLE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Chinese",
+        1.0,
+        0.3,
+        42,
+        "Auto",
+        "Chinese",
+        "",
+        15,
+        1.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "language": "Chinese",
+        "speed": 1.0,
+        "pause": 0.3,
+        "random_seed": 42,
+        "gpt": "Auto",
+        "ref_language": "Chinese",
+        "reference_text": "",
+        "top_k": 15,
+        "top_p": 1.0,
+        "temperature": 1.0
+      },
+      "color": "#24473e",
+      "bgcolor": "#17332c",
+      "properties": {
+        "Node name for S&R": "GSVAudioTextToSpeech"
+      }
+    },
+    {
+      "id": 4,
+      "type": "AudioAdjustVolume",
+      "title": "04  Volume",
+      "pos": [
+        914,
+        90
+      ],
+      "size": [
+        310,
+        105
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        },
+        {
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "volume": 0
+      },
+      "color": "#264356",
+      "bgcolor": "#182b38",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume"
+      }
+    },
+    {
+      "id": 5,
+      "type": "SaveAudioAdvanced",
+      "title": "05  Save Audio",
+      "pos": [
+        914,
+        275
+      ],
+      "size": [
+        310,
+        226
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 4
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "audio/gsv/tts/speech",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/gsv/tts/speech",
+        "format": "flac"
+      },
+      "color": "#264356",
+      "bgcolor": "#182b38",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced"
+      }
+    },
+    {
+      "id": 6,
+      "type": "Note",
+      "title": "03  Text to Speech  |  Quick Start",
+      "pos": [
+        -417,
+        90
+      ],
+      "size": [
+        414,
+        480
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "1  INPUT\nEnter your script and choose a saved voice.\nRun 01 first if the voice list is empty.\n\n2  SYNTHESIZE\nMatch the language to the script. For mixed\ntext choose Chinese + English. Adjust speed\nand pauses as needed. Auto uses trained GPT\nwhen available and falls back to the v2 base.\nOptional: connect Load Audio to reference_audio\nwith 3 to 10 seconds of authorized speech.\nSet its language and matching transcript.\n\n3  SAVE\nRun and preview the saved speech.\nOutput: output/audio/gsv/tts/\n\nGPT-SoVITS by RVC-Boss and contributors\ngithub.com/RVC-Boss/GPT-SoVITS"
+      ],
+      "color": "#243849",
+      "bgcolor": "#172633"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "GSV_ROLE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "AUDIO"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.69,
+      "offset": [
+        482,
+        10
+      ]
+    }
+  },
+  "version": 0.4
+}
