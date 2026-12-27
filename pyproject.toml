@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-gsv-studio"
+version = "1.0.0"
+description = "Unofficial ComfyUI integration of GPT-SoVITS for training, singing voice conversion and speech synthesis"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["numpy", "soundfile", "scipy", "huggingface_hub"]
+
+[project.urls]
+Repository = "https://github.com/sigewinner/ComfyUI-GSV-Studio"
+"Upstream GPT-SoVITS" = "https://github.com/RVC-Boss/GPT-SoVITS"
+
+[tool.comfy]
+DisplayName = "GPT-SoVITS Studio"
