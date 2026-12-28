@@ -27,7 +27,8 @@ if REQUEST.stem not in ("slice","retune"):
     print("Loading audio libraries and PyTorch",flush=True)
 import numpy as np
 import soundfile as sf
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly, butter, sosfiltfilt
+from scipy.ndimage import gaussian_filter1d, maximum_filter1d, median_filter, uniform_filter1d
 if REQUEST.stem not in ("slice","retune"):
     import torch
     torch.set_num_threads(min(6,os.cpu_count() or 2))
@@ -594,42 +595,83 @@ def track_pitch(x,y,rate,amount,semitones):
         return y
     import parselmouth as pm
     from parselmouth.praat import call
-    from scipy.ndimage import median_filter
-    src=pm.Sound(x,sampling_frequency=rate)
+
     dst=pm.Sound(y,sampling_frequency=rate)
-    s=src.to_pitch(time_step=.01,pitch_floor=65,pitch_ceiling=1000)
     d=dst.to_pitch(time_step=.01,pitch_floor=65,pitch_ceiling=1000)
-    f=s.selected_array["frequency"]
     g=d.selected_array["frequency"]
-    keep=g>0
-    if not np.any(keep):
+    voiced=g>0
+    if not np.any(voiced):
         return y
-    times=d.xs()[keep]
-    a=np.interp(times,s.xs(),f)
-    b=g[keep]
-    ratio=np.where(a>65,a/b,1.0)
-    shift=np.clip(median_filter(12*np.log2(ratio),size=3),-16,16)*amount+semitones
-    pitch=np.clip(b*2**(shift/12),50,1250)
+    shift=np.zeros_like(g)
+    if amount:
+        src=pm.Sound(x,sampling_frequency=rate)
+        s=src.to_pitch(time_step=.01,pitch_floor=65,pitch_ceiling=1000)
+        # Both signals have the same sample grid. Never interpolate Hz through
+        # zero or median-filter across unrelated voiced segments.
+        f=s.selected_array["frequency"]
+        valid=voiced & (f>0) & (s.selected_array["strength"]>.5) & (d.selected_array["strength"]>.5)
+        indices=np.flatnonzero(valid)
+        if len(indices)>0:
+            delta=12*np.log2(f[valid]/g[valid])
+            grid=np.arange(len(g))
+            delta=np.interp(grid,indices,delta)
+            filtered=median_filter(delta,size=3,mode="nearest")
+            delta=np.where(np.abs(delta-filtered)>1.2,filtered,delta)
+            # Bridge short tracking dropouts, but don't drag a note across a breath.
+            reliable=maximum_filter1d(valid,size=7)
+            shift=np.clip(delta,-16,16)*reliable*amount
+    shift+=semitones
+    if not np.any(np.abs(shift[voiced])>.01):
+        return y
+    times=d.xs()
+    pitch=np.clip(g[voiced]*2**(shift[voiced]/12),50,1250)
     manip=call(dst,"To Manipulation",0.01,65,1000)
     tier=call("Create PitchTier","melody",0,len(y)/rate)
-    for t,p in zip(times,pitch):
+    for t,p in zip(times[voiced],pitch):
         call(tier,"Add point",float(t),float(p))
     call([tier,manip],"Replace pitch tier")
-    return fit(call(manip,"Get resynthesis (overlap-add)").values[0].astype("float32"),len(x))
+    audio=call(manip,"Get resynthesis (overlap-add)").values[0]
+    return fit(audio.astype("float32"),len(y))
+
 
 def align_energy(x,y,sr,gate):
-    from scipy.ndimage import uniform_filter1d,gaussian_filter1d
+    hop=sr//100
+    presence=butter(2,[2650,5450],btype="bandpass",fs=sr,output="sos")
+    highs=butter(2,6500,btype="highpass",fs=sr,output="sos")
+
     def rms(a):
-        return np.sqrt(np.maximum(0,uniform_filter1d(a.astype('float64')**2,int(sr*.07))))[::sr//100]
-    orig,gen=rms(x),rms(y)
-    scale=np.clip(orig/(gen+1e-5),0,4)*np.clip(orig/10**(gate/20),0,1)
-    scale=gaussian_filter1d(scale,1.5)
+        power=uniform_filter1d(a.astype("float64")**2,int(sr*.07))[::hop]
+        return np.sqrt(np.maximum(power,0))
+
+    # Use the source only as an envelope, never as a second voice. Correct
+    # missing presence and excess hiss independently, with bounded gains.
     out=np.empty_like(y)
-    grid=np.arange(len(scale))*(sr//100)
-    for start in range(0,len(y),sr*10):
-        end=min(start+sr*10,len(y))
-        out[start:end]=y[start:end]*np.interp(np.arange(start,end),grid,scale)
+    stride=10*sr
+    pad=sr//4
+    for start in range(0,len(y),stride):
+        end=min(start+stride,len(y))
+        left=max(start-pad,0)
+        right=min(end+pad,len(y))
+        src=x[left:right]
+        dst=y[left:right]
+        orig,gen=rms(src),rms(dst)
+        scale=np.clip(orig/(gen+1e-5),0,4)*np.clip(orig/10**(gate/20),0,1)
+        grid=np.arange(len(scale))*hop
+        idx=np.arange(start-left,end-left)
+        block=y[start:end].copy()
+        for sos,lo,hi in ((presence,0,.65),(highs,-.32,0)):
+            band=sosfiltfilt(sos,dst)
+            target=rms(sosfiltfilt(sos,src))/(orig+1e-5)
+            current=rms(band)/(gen+1e-5)
+            relative=(target+.025)/(current+.025)
+            gain=gaussian_filter1d(np.clip(relative**.65-1,lo,hi),3)
+            block+=band[start-left:end-left]*np.interp(idx,grid,gain)
+        out[start:end]=block*np.interp(idx,grid,gaussian_filter1d(scale,1.5))
+    peak=np.max(np.abs(out))
+    if peak>.99:
+        out*=.99/peak
     return out
+
 
 @no_grad()
 def convert():

@@ -81,14 +81,21 @@ def cache_key(op, data):
         else:
             key.pop("overlap")
             key["model"] = fingerprint(weights/(key["method"]+".pth"))
-    if op in ("features","convert"):
+    if op=="convert" and key.get("engine")=="Seed-VC 44k":
+        backend=Path(__file__).with_name("seed_svc")
+        key["implementation"]=fingerprint(backend/"singing.py")
+        manifest=json.loads((backend/"weights.json").read_text(encoding="utf-8"))
+        root=Path(os.environ.get("SEED_VC_HOME") or roles()/"pretrained"/"Seed-VC-44k")
+        key["models"]=[fingerprint(root/f) for f in manifest if (root/f).is_file()]
+    elif op in ("features","convert"):
         base = roles() / "pretrained"
         key["models"] = [fingerprint(f) for f in (base / rel for rel in _base_models.FILES) if f.is_file()]
     key["code"] = fingerprint(Path(__file__).with_name("worker.py"))
     return op,json.dumps(key,sort_keys=True,default=str)
 
 def worker(op, path=None, **data):
-    if op in ("features", "convert", "s1", "s2", "speech"):
+    singing=op=="convert" and data.get("engine")=="Seed-VC 44k"
+    if not singing and op in ("features", "convert", "s1", "s2", "speech"):
         _base_models.ensure(folder_paths.models_dir, ROOT, mm.throw_exception_if_processing_interrupted)
     outputs = {"split":("vocal.wav","back.wav"), "convert":("converted.wav",),
                "slice":("clips",), "asr":("labels.json",),
@@ -105,7 +112,7 @@ def worker(op, path=None, **data):
             path.rmdir()
         print(f"[GSV] Reusing {op} result")
         return previous
-    if op=="convert":
+    if op=="convert" and not singing:
         settings=json.loads(key[1])
         tuning={name:settings.pop(name) for name in ("pitch","semitones","gate")}
         raw_key=("decoded",json.dumps(settings,sort_keys=True))
@@ -123,7 +130,7 @@ def worker(op, path=None, **data):
             data[field]=save(path,data[field],filename)
     result = execute_job(op,path,**data)
     _recent[key] = result
-    if op=="convert":
+    if op=="convert" and not singing:
         _recent[raw_key]=result
     while len(_recent)>48:
         _recent.popitem(last=False)
@@ -152,6 +159,10 @@ def execute_job(op, path=None, **data):
     bar.update_absolute(1)
     log = path / "worker.log"
     command = [str(PY), "-B", "-u", "-X", "utf8", str(Path(__file__).with_name("worker.py")), str(ROOT), str(cfg)]
+    if op=="convert" and data.get("engine")=="Seed-VC 44k":
+        command[-3]=str(Path(__file__).with_name("seed_svc")/"singing.py")
+    if op=="split" and data.get("method")=="HP5_only_main_vocal":
+        command[-3]=str(Path(__file__).with_name("hp5_local")/"hp5.py")
     with log.open("wb") as stream:
         proc = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -994,9 +1005,31 @@ class VoiceModel(AudioProcessor):
         return (role,)
 
 class SingingConversion(AudioProcessor):
+    DESCRIPTION = ("Seed-VC uses the target reference recording and the source melody. "
+                   "Disconnect reference_audio to use the selected voice's own recording. "
+                   "GPT-SoVITS uses the selected SoVITS weights.")
     fields=with_payload(Convert,2,audio=('AUDIO',),voice=('GSV_ROLE',))
-    def run(self,audio,voice,**options):
-        return Convert().run(audio,voice,**options)
+    for field in ("pitch_follow","mandarin_asr","noise_scale"):
+        fields[field]=advanced(fields[field],"GPT-SoVITS 32k only. Seed-VC follows the input melody directly.")
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required":controls(cls.fields),"optional":controls(dict(
+            engine=(["Seed-VC 44k","GPT-SoVITS 32k"],{"tooltip":"Seed-VC uses reference audio. GPT-SoVITS uses trained weights."}),
+            diffusion_steps=advanced(number(32,4,60),"Seed-VC only. Start at 32 steps.")))}
+
+    def run(self,audio,voice,engine="Seed-VC 44k",diffusion_steps=32,**options):
+        if engine=="GPT-SoVITS 32k":
+            return Convert().run(audio,voice,**options)
+        if engine!="Seed-VC 44k":
+            raise ValueError("Unknown singing engine.")
+        _,ref=voice
+        path=worker("convert",job("vc"),audio=audio,ref=ref,engine=engine,
+                    semitones=options["semitones"],chunk=options["chunk_seconds"],
+                    gate=options["gate_db"],seed=options["random_seed"],
+                    ref_start=options["ref_start_seconds"],ref_len=options["ref_duration_seconds"],
+                    diffusion_steps=diffusion_steps)
+        return (read(path/"converted.wav"),)
 
 for cls,title in [(VocalSeparation,'Vocal Separation'),(RemoveReverb,'Remove Reverb'),
         (NoiseReduction,'Noise Reduction'),(SliceSpeech,'Slice Speech'),
@@ -1083,3 +1116,66 @@ from .training import NODES as _training_nodes
 for _id, (_class, _title) in _training_nodes.items():
     NODE_CLASS_MAPPINGS["GSV"+_id] = _class
     NODE_DISPLAY_NAME_MAPPINGS["GSV"+_id] = "GSV - "+_title
+
+
+def seedvc_references():
+    base = roles().resolve()
+    choices = {}
+    if not base.is_dir():
+        return choices
+    for folder in sorted(base.iterdir()):
+        if (folder.name.startswith(".") or folder.name.lower() == "pretrained" or
+                not folder.is_dir() or not folder.resolve().is_relative_to(base)):
+            continue
+        def candidates():
+            yield folder / "train_audio" / "reference.wav"
+            yield folder / "reference.wav"
+            yield folder / "audio" / "主参考音频.wav"
+            for d in (folder/"train_audio", folder/"audio", folder, folder/"slice"):
+                if d.is_dir() and d.resolve().is_relative_to(folder.resolve()):
+                    yield from sorted(d.glob("*.wav"))
+        for wav in candidates():
+            if wav.is_file() and wav.resolve().is_relative_to(folder.resolve()):
+                try:
+                    info = sf.info(str(wav))
+                except (OSError, RuntimeError, ValueError):
+                    continue
+                if info.duration >= 1:
+                    choices[folder.name] = wav
+                    break
+    return choices
+
+
+class SeedVCReference(AudioProcessor):
+    DESCRIPTION = "Load a character's reference WAV. Use Load Audio instead for a manual recording."
+    RETURN_NAMES = ("reference_audio",)
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required":controls(dict(voice=combo(list(seedvc_references()) or ["Add a reference WAV"])))}
+    @classmethod
+    def IS_CHANGED(cls,voice):
+        wav = seedvc_references().get(voice)
+        return str(fingerprint(wav)) if wav else float("nan")
+    def run(self,voice):
+        wav = seedvc_references().get(voice)
+        if not wav:
+            raise ValueError("Add a clean 4-10 second WAV to models/gpt_sovits/<voice>/train_audio/reference.wav and refresh. Or connect Load Audio directly to Seed-VC.")
+        return (read(wav),)
+
+
+class SeedVC44k(AudioProcessor):
+    DESCRIPTION = "Convert isolated vocals using reference audio. No character checkpoint is needed."
+    fields = dict(audio=("AUDIO",), reference_audio=("AUDIO",),
+                  semitones=number(0.,-12,12,.5),
+                  diffusion_steps=number(32,4,60),
+                  chunk_seconds=advanced(number(16,4,20),"Reduce if GPU memory is low."),
+                  gate_db=advanced(number(-48,-80,-15),"Lower the gate for quieter vocals."),
+                  random_seed=advanced(number(42,0,2147483647),"Noise seed."),
+                  ref_start_seconds=advanced(number(0.,0,3600,.1),"Reference start time."),
+                  ref_duration_seconds=advanced(number(8.,1,15,.1),"Use 4-10 seconds of clean solo voice."))
+    def run(self,audio,reference_audio,**options):
+        return SingingConversion().run(audio,(None,reference_audio),engine="Seed-VC 44k",**options)
+
+
+NODE_CLASS_MAPPINGS.update(GSVSeedVCReference=SeedVCReference,GSVSeedVC44k=SeedVC44k)
+NODE_DISPLAY_NAME_MAPPINGS.update(GSVSeedVCReference="GSV - Voice Reference",GSVSeedVC44k="GSV - Seed-VC Singing 44k")

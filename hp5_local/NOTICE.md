@@ -1,0 +1,2 @@
+# HP5 processing
+The local UVR routines are from [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS/tree/main/tools/uvr5), MIT. The reconstruction buffer in lib/lib_v5/spec_utils.py is zero-initialized to avoid indeterminate samples outside the populated frequency ranges. The adapter loads this version only for the HP5_only_main_vocal path, using the existing portable checkpoint. Changes made on 2026-12-28.
